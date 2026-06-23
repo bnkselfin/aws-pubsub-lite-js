@@ -1,0 +1,56 @@
+{
+  "name": "aws-pubsub-lite-js",
+  "version": "0.1.0",
+  "description": "A small TypeScript library that puts AWS SNS and SQS behind one simple pub/sub API. A 1:1 port of the Rust crate aws-pubsub-lite.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run clean && npm run build",
+    "example:pub": "tsx bin/pub.ts",
+    "example:sub": "tsx bin/sub.ts"
+  },
+  "keywords": [
+    "aws",
+    "sns",
+    "sqs",
+    "pubsub",
+    "pub-sub",
+    "dlq",
+    "dead-letter-queue",
+    "messaging",
+    "queue",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "bnkselfin",
+  "dependencies": {
+    "@aws-sdk/client-sns": "^3.654.0",
+    "@aws-sdk/client-sqs": "^3.654.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "dotenv": "^16.4.5",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}
